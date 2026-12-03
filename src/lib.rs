@@ -135,6 +135,20 @@ impl DebControl {
         out.push_str(&format!("Description: {}\n", self.description));
         out
     }
+
+    /// Build a `.deb` archive from this control stanza plus payload files,
+    /// using the SigmaOS dpkg component's archive builder.
+    pub fn to_deb(
+        &self,
+        files: Vec<sigmaos_dpkg::DebFile>,
+        compression: sigmaos_dpkg::Compression,
+    ) -> Result<Vec<u8>, sigmaos_dpkg::BuildError> {
+        sigmaos_dpkg::build_deb(&sigmaos_dpkg::DebSpec {
+            control: self.to_control_file(),
+            files,
+            compression,
+        })
+    }
 }
 
 /// DPKG command generator for Debian package state inspections.
@@ -258,5 +272,32 @@ mod tests {
         let q = DpkgQuery::new("neovim");
         // Act & Assert
         assert_eq!(q.install_command(), "apt-get install -y neovim");
+    }
+
+    #[test]
+    fn test_to_deb_roundtrip() {
+        // Arrange
+        let ctrl = DebControl::new(
+            "sigmaos-hello",
+            "0.1.0-1",
+            "amd64",
+            "SigmaOS <info@sigmaos.org>",
+            "Test package",
+            DebPriority::Optional,
+            DebSection::Utils,
+            vec!["libc6 (>= 2.34)".into()],
+        );
+        let files =
+            vec![
+                sigmaos_dpkg::DebFile::new("usr/bin/sigmaos-hello", b"#!/bin/sh\n".to_vec())
+                    .mode(0o755),
+            ];
+        // Act
+        let deb = ctrl.to_deb(files, sigmaos_dpkg::Compression::Gz).unwrap();
+        let parsed = sigmaos_dpkg::read_control(&deb).unwrap();
+        // Assert
+        assert_eq!(parsed.package().unwrap(), "sigmaos-hello");
+        assert_eq!(parsed.version().unwrap().to_string(), "0.1.0-1");
+        assert_eq!(parsed.get("Depends"), Some("libc6 (>= 2.34)"));
     }
 }

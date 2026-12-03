@@ -7,3 +7,6 @@ description = "Debian compatibility layer, dpkg control parsing, and apt reposit
 [lib]
 name = "sigmaos_linux_debian"
 path = "src/lib.rs"
+
+[dependencies]
+sigmaos_dpkg = { path = "../SigmaOS-dpkg" }
