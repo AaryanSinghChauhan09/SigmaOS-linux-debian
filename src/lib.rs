@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-linux-debian — Real Debian Packaging, Control File & DPKG Compatibility Core
 //!
 //! Principles:
