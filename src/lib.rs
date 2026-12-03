@@ -211,7 +211,7 @@ mod tests {
             "0.1.0",
             "amd64",
             "SigmaOS Desktop Team <desktop@sigmaos.org>",
-            "Omarchy-inspired desktop environment",
+            "SigmaOS-inspired desktop environment",
             DebPriority::Optional,
             DebSection::Utils,
             vec!["wayland".into()],
