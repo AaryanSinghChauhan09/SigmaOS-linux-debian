@@ -11,13 +11,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 1 source file(s), ~379 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** Expand DebSection to full archive set; canonical control field order (2026-12-09)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-linux-debian.git
-- **Unpushed commits:** 3
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** debian-dpkg-bridge, apt-release-pinning
