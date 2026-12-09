@@ -4,18 +4,18 @@
 
 ## 1. Current Working Status
 
-- **Description:** No GitHub description is set; component scope remains unclassified.
+- **Description:** Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-linux-debian` · Version `0.1.0` · Kind `distro_reference` · Category `Linux`
 - **Declared Maturity:** `Production` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
 - **Test Evidence:** Unit tested (AAA pattern)
 - **Next Milestone:** Ecosystem integration
 - **Primary Language & Build:** `Rust` (`Cargo.toml`)
-- **Codebase Footprint:** 2 source file(s), 351 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
+- **Codebase Footprint:** 2 source file(s), 430 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: Yes
 - **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
 - **Cargo Crates:** `sigmaos_dpkg`
 - **CI Workflows:** `rust-validation.yml`
-- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-linux-debian.git` · Last Commit: `a09cf2f (2026-12-07) docs: add wiki/Home.md staging page` · Dirty Paths: 2
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-linux-debian.git` · Last Commit: `b64cab3 (2026-12-09) docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules)` · Dirty Paths: 2
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
@@ -24,8 +24,15 @@
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present & Clean
 - **Reverse Dependents (0):** None
-- **Declared Dependencies (0, 0 unresolved):**
-- None declared (`depends_on = []`).
+- **Declared Dependencies (8, 0 unresolved):**
+- `SigmaOS-apt` -> Resolved to sibling `SigmaOS-apt` (Maturity: `Stable`, LOC: 1216)
+- `SigmaOS-dpkg` -> Resolved to sibling `SigmaOS-dpkg` (Maturity: `Unspecified`, LOC: 4943)
+- `SigmaOS-debconf` -> Resolved to sibling `SigmaOS-debconf` (Maturity: `Implemented`, LOC: 14475)
+- `SigmaOS-debootstrap` -> Resolved to sibling `SigmaOS-debootstrap` (Maturity: `Implemented`, LOC: 847)
+- `SigmaOS-mmdebstrap` -> Resolved to sibling `SigmaOS-mmdebstrap` (Maturity: `Implemented`, LOC: 486)
+- `SigmaOS-lintian` -> Resolved to sibling `SigmaOS-lintian` (Maturity: `Implemented`, LOC: 1812)
+- `SigmaOS-debian-compat` -> Resolved to sibling `SigmaOS-debian-compat` (Maturity: `Production`, LOC: 787)
+- `SigmaOS-debian-distro-info` -> Resolved to sibling `SigmaOS-debian-distro-info` (Maturity: `Implemented`, LOC: 1118)
 
 ## 3. AI Agent Rules for Future Development
 
@@ -40,16 +47,16 @@
 - **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
 - **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
 
-### 3.2 Domain-Specific Rules (Developer Tools, CLI, VCS, Testing & Documentation)
+### 3.2 Domain-Specific Rules (Package Management, Build Systems & ISO/Installer)
 
 Architectural and reliability patterns inspired by mature open-source components in this domain:
 
-- **Comparable Open-Source Inspirations:** ripgrep & fd (parallel traversal & zero-alloc streaming); git & Jujutsu (content-addressed history & clean CLI UX); cargo-nextest & git-cliff (structured test/changelog automation).
+- **Comparable Open-Source Inspirations:** pacman & libalpm (atomic package transactions & lockfiles); Nix & Cargo (reproducible, content-addressed build graphs); archiso & Calamares (live-ISO pipelines & defensive installers).
 
-- Provide fast startup, deterministic exit codes, and both human-readable and `--json` machine-readable output.
-- Stream large files/directories incrementally without loading unbounded buffers into RAM.
-- Follow Unix composability: read stdin/write stdout cleanly, errors to stderr, no unexpected side effects.
-- Test CLI flag parsing, invalid arguments, and non-zero exit codes using AAA unit/integration tests.
+- Guard all destructive disk/package operations behind explicit `--dry-run` / confirmation checks and transaction lockfiles.
+- Verify cryptographic signatures/checksums before extracting or installing artifacts; fail closed on mismatch.
+- Keep builds reproducible and chroot-clean without relying on host-mutable global state.
+- Validate shell pipelines with `bash -n`, `set -euo pipefail`, and QEMU/container smoke tests where applicable.
 
 ## 4. Future Development Plan (Open-Source Inspired Roadmap)
 
@@ -57,8 +64,8 @@ Architectural and reliability patterns inspired by mature open-source components
 
 - [ ] Deliver declared next milestone: Ecosystem integration.
 
-### 4.2 Architecture & Feature Roadmap (Developer Tools, CLI, VCS, Testing & Documentation)
+### 4.2 Architecture & Feature Roadmap (Package Management, Build Systems & ISO/Installer)
 
-1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
-2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
-3. Publish shell completions, manpages, and clean `wiki/` documentation.
+1. Implement atomic, lockfile-guarded transactions with pre/post-transaction hooks and rollback snapshots (pacman/Nix pattern).
+2. Enforce cryptographic signature + SHA-256/BLAKE3 manifest verification across all build and install pipelines.
+3. Wire reproducible chroot/container builds and QEMU boot/install smoke tests into CI.

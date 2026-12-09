@@ -3,12 +3,12 @@ name = "SigmaOS-linux-debian"
 tier = 3
 stability = "stable"
 language = "rust"
-description = "No GitHub description is set; component scope remains unclassified."
+description = "Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS"
 upstream = []
 
 [contract]
-provides = ['debian-dpkg-bridge', 'apt-release-pinning']
-depends_on = []
+provides = ["debian-dpkg-bridge", "apt-release-pinning"]
+depends_on = ["SigmaOS-apt", "SigmaOS-dpkg", "SigmaOS-debconf", "SigmaOS-debootstrap", "SigmaOS-mmdebstrap", "SigmaOS-lintian", "SigmaOS-debian-compat", "SigmaOS-debian-distro-info"]
 
 [maturity]
 status = "Production"
