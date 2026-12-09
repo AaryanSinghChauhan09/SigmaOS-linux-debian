@@ -32,7 +32,7 @@ impl fmt::Display for DebPriority {
     }
 }
 
-/// Debian archive component section.
+/// Debian archive component section (deb-control(5) / archive sections).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DebSection {
     Admin,
@@ -40,41 +40,117 @@ pub enum DebSection {
     Database,
     Debug,
     Devel,
+    Doc,
     Editors,
+    Education,
+    Electronics,
+    Embedded,
     Fonts,
     Games,
+    Gnome,
+    GnuR,
     Graphics,
+    Hamradio,
+    Haskell,
+    Httpd,
+    Interpreters,
+    Introspection,
+    Java,
+    Javascript,
+    Kde,
+    Kernel,
+    LibDevel,
     Libs,
+    Lisp,
+    Locale,
+    Mail,
+    Math,
+    Metapackages,
+    Misc,
     Net,
+    News,
+    Ocaml,
+    Oldlibs,
+    Otherosfs,
+    Perl,
+    Php,
+    Python,
+    Ruby,
+    Rust,
     Science,
     Shells,
     Sound,
+    Soy,
+    Spell,
+    TaskDevel,
+    Tex,
+    Text,
     Utils,
+    Vcs,
     Video,
     Web,
+    X11,
 }
 
 impl fmt::Display for DebSection {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::Admin => write!(f, "admin"),
-            Self::Comm => write!(f, "comm"),
-            Self::Database => write!(f, "database"),
-            Self::Debug => write!(f, "debug"),
-            Self::Devel => write!(f, "devel"),
-            Self::Editors => write!(f, "editors"),
-            Self::Fonts => write!(f, "fonts"),
-            Self::Games => write!(f, "games"),
-            Self::Graphics => write!(f, "graphics"),
-            Self::Libs => write!(f, "libs"),
-            Self::Net => write!(f, "net"),
-            Self::Science => write!(f, "science"),
-            Self::Shells => write!(f, "shells"),
-            Self::Sound => write!(f, "sound"),
-            Self::Utils => write!(f, "utils"),
-            Self::Video => write!(f, "video"),
-            Self::Web => write!(f, "web"),
-        }
+        f.write_str(match self {
+            Self::Admin => "admin",
+            Self::Comm => "comm",
+            Self::Database => "database",
+            Self::Debug => "debug",
+            Self::Devel => "devel",
+            Self::Doc => "doc",
+            Self::Editors => "editors",
+            Self::Education => "education",
+            Self::Electronics => "electronics",
+            Self::Embedded => "embedded",
+            Self::Fonts => "fonts",
+            Self::Games => "games",
+            Self::Gnome => "gnome",
+            Self::GnuR => "gnu-r",
+            Self::Graphics => "graphics",
+            Self::Hamradio => "hamradio",
+            Self::Haskell => "haskell",
+            Self::Httpd => "httpd",
+            Self::Interpreters => "interpreters",
+            Self::Introspection => "introspection",
+            Self::Java => "java",
+            Self::Javascript => "javascript",
+            Self::Kde => "kde",
+            Self::Kernel => "kernel",
+            Self::LibDevel => "libdevel",
+            Self::Libs => "libs",
+            Self::Lisp => "lisp",
+            Self::Locale => "locale",
+            Self::Mail => "mail",
+            Self::Math => "math",
+            Self::Metapackages => "metapackages",
+            Self::Misc => "misc",
+            Self::Net => "net",
+            Self::News => "news",
+            Self::Ocaml => "ocaml",
+            Self::Oldlibs => "oldlibs",
+            Self::Otherosfs => "otherosfs",
+            Self::Perl => "perl",
+            Self::Php => "php",
+            Self::Python => "python",
+            Self::Ruby => "ruby",
+            Self::Rust => "rust",
+            Self::Science => "science",
+            Self::Shells => "shells",
+            Self::Sound => "sound",
+            Self::Soy => "soy",
+            Self::Spell => "spell",
+            Self::TaskDevel => "task-devel",
+            Self::Tex => "tex",
+            Self::Text => "text",
+            Self::Utils => "utils",
+            Self::Vcs => "vcs",
+            Self::Video => "video",
+            Self::Web => "web",
+            Self::X11 => "x11",
+        })
     }
 }
 
@@ -125,14 +201,14 @@ impl DebControl {
         let mut out = String::new();
         out.push_str(&format!("Package: {}\n", self.package));
         out.push_str(&format!("Version: {}\n", self.version));
-        out.push_str(&format!("Section: {}\n", self.section));
-        out.push_str(&format!("Priority: {}\n", self.priority));
         out.push_str(&format!("Architecture: {}\n", self.architecture));
+        out.push_str(&format!("Maintainer: {}\n", self.maintainer));
         if !self.depends.is_empty() {
             out.push_str(&format!("Depends: {}\n", self.depends_line()));
         }
-        out.push_str(&format!("Maintainer: {}\n", self.maintainer));
         out.push_str(&format!("Description: {}\n", self.description));
+        out.push_str(&format!("Section: {}\n", self.section));
+        out.push_str(&format!("Priority: {}\n", self.priority));
         out
     }
 
