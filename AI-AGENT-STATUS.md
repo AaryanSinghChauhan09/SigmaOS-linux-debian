@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-linux-debian
-- **Description:** No GitHub description is set; component scope remains unclassified.
+- **Description:** Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
 - **Implementation:** Rust crate — 1 source file(s), ~379 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** fix(debian): close Debian parity & test gaps and update STATUS.md (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** debian-dpkg-bridge, apt-release-pinning
-- **Depends on:** —
+- **Depends on:** SigmaOS-apt, SigmaOS-dpkg, SigmaOS-debconf, SigmaOS-debootstrap, SigmaOS-mmdebstrap, SigmaOS-lintian, SigmaOS-debian-compat, SigmaOS-debian-distro-info
 
 ## AI agent rules for future development
 
