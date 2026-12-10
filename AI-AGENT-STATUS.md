@@ -25,17 +25,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## AI agent rules for future development
 
-Inspired by: Debian
-- Study the named open-source counterpart(s) for interface,
-  edge-case, and packaging conventions; adopt what fits SigmaOS
-  identity and record deliberate divergences in the wiki.
-- Debian counterpart: follow Debian packaging and policy
-  conventions where applicable — maintainer-script ordering
-  (preinst/postinst/prerm/postrm), conffile handling,
-  menu/doc registration, and clean upgrade/downgrade paths.
-- Debian kernel packaging: follow `linux-image-*`
-  conventions — abi tracker naming, `/boot` layout,
-  initramfs hook integration, and changelog ABI bumps.
+SigmaOS engineering baseline: SigmaOS engineering conventions.
+
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
