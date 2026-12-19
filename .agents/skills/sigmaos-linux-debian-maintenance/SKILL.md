@@ -1,6 +1,6 @@
 ---
 name: sigmaos-linux-debian-maintenance
-description: Maintain SigmaOS-linux-debian (system): Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
+description: "Maintain SigmaOS-linux-debian (system): Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS"
 ---
 
 # SigmaOS-linux-debian Maintenance & Parity Skill
