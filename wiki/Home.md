@@ -1,6 +1,6 @@
 # SigmaOS-linux-debian
 
-No GitHub description is set; component scope remains unclassified.
+Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS.
 
 ## Overview
 
