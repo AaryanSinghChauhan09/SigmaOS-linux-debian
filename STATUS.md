@@ -69,3 +69,12 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Implement atomic, lockfile-guarded transactions with pre/post-transaction hooks and rollback snapshots (pacman/Nix pattern).
 2. Enforce cryptographic signature + SHA-256/BLAKE3 manifest verification across all build and install pipelines.
 3. Wire reproducible chroot/container builds and QEMU boot/install smoke tests into CI.
+
+## Debian-Edition Readiness
+
+- [ ] This is the Debian packaging bridge: emitted metadata must be
+      deb822/`debian/control` compliant and `dpkg-parsechangelog`-valid so
+      `SigmaOS-pkgs-deb` reprepro publishes succeed.
+- [ ] Keep a parity test that a sample component builds a lintian-clean
+      `.deb` through this path (currently enforced per-repo via
+      `build-deb.sh` tests).
