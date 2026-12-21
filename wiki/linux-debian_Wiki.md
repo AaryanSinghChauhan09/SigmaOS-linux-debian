@@ -4,7 +4,7 @@ Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning br
 
 ## Component contract
 
-- **Provides:** debian-dpkg-bridge, apt-release-pinning
+- **Provides:** `debian-dpkg-bridge`, `apt-release-pinning`
 - **Depends on:** SigmaOS-apt, SigmaOS-dpkg, SigmaOS-debconf, SigmaOS-debootstrap, SigmaOS-mmdebstrap, SigmaOS-lintian, SigmaOS-debian-compat, SigmaOS-debian-distro-info
 - **Maturity:** Production
 - **Language:** rust
