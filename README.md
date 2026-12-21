@@ -65,3 +65,14 @@ rather than hand-editing._
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
 - [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+
+## Depends on
+
+- [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt) — declared dependency
+- [SigmaOS-dpkg](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg) — declared dependency
+- [SigmaOS-debconf](https://github.com/AaryanSinghChauhan09/SigmaOS-debconf) — declared dependency
+- [SigmaOS-debootstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-debootstrap) — declared dependency
+- [SigmaOS-mmdebstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-mmdebstrap) — declared dependency
+- [SigmaOS-lintian](https://github.com/AaryanSinghChauhan09/SigmaOS-lintian) — declared dependency
+- [SigmaOS-debian-compat](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-compat) — declared dependency
+- [SigmaOS-debian-distro-info](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-distro-info) — declared dependency
