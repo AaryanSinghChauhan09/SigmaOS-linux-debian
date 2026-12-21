@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-linux-debian` code, tests, manifests,
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "debian-dpkg-bridge", "apt-release-pinning" |
 | **Depends on** | "SigmaOS-apt", "SigmaOS-dpkg", "SigmaOS-debconf", "SigmaOS-debootstrap", "SigmaOS-mmdebstrap", "SigmaOS-lintian", "SigmaOS-debian-compat", "SigmaOS-debian-distro-info" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Production
+- **Test Evidence:** Unit tested (AAA pattern)
+- **Next Milestone:** Ecosystem integration
+- **CI Workflows:** rust-validation.yml
+- **Git State:** `main` @ 6e6aa5f; uncommitted changes present
 
 ## 3. Rules & Guidelines
 

@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~483 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Production
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** debian-dpkg-bridge, apt-release-pinning
 - **Depends on:** SigmaOS-apt, SigmaOS-dpkg, SigmaOS-debconf, SigmaOS-debootstrap, SigmaOS-mmdebstrap, SigmaOS-lintian, SigmaOS-debian-compat, SigmaOS-debian-distro-info
+
+## What's next
+
+- **Declared maturity:** `Production`
+- **Next milestone:** Ecosystem integration
+- **Test evidence:** Unit tested (AAA pattern)
+- Declared next milestone: Ecosystem integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
