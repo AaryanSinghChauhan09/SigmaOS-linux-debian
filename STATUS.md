@@ -78,3 +78,16 @@ Architectural and reliability patterns inspired by mature open-source components
 - [ ] Keep a parity test that a sample component builds a lintian-clean
       `.deb` through this path (currently enforced per-repo via
       `build-deb.sh` tests).
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Production`
+- **Next milestone:** Ecosystem integration
+- **Test evidence:** Unit tested (AAA pattern)
+- Declared next milestone: Ecosystem integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
