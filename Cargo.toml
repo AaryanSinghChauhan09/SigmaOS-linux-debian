@@ -3,7 +3,7 @@ name = "sigmaos_linux_debian"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Debian compatibility layer, dpkg control parsing, and apt repository verification"
+description = "Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS"
 
 [lib]
 name = "sigmaos_linux_debian"
