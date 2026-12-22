@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `debian-dpkg-bridge`, `apt-release-pinning`
+- **Provides:** debian-dpkg-bridge, apt-release-pinning
 - **Depends on:** SigmaOS-apt, SigmaOS-dpkg, SigmaOS-debconf, SigmaOS-debootstrap, SigmaOS-mmdebstrap, SigmaOS-lintian, SigmaOS-debian-compat, SigmaOS-debian-distro-info
 
 ## What's next
