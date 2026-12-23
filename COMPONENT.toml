@@ -12,6 +12,6 @@ provides = ["debian-dpkg-bridge", "apt-release-pinning"]
 depends_on = ["SigmaOS-apt", "SigmaOS-dpkg", "SigmaOS-debconf", "SigmaOS-debootstrap", "SigmaOS-mmdebstrap", "SigmaOS-lintian", "SigmaOS-debian-compat", "SigmaOS-debian-distro-info"]
 
 [maturity]
-status = "Production"
+status = "Stable"
 test_evidence = "Unit tested (AAA pattern)"
 next_milestone = "Ecosystem integration"
