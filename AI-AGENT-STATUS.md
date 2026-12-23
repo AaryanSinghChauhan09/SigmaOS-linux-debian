@@ -9,9 +9,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-linux-debian
 - **Description:** Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
 - **Implementation:** Rust — 3 source file(s), ~483 LOC + 1 shell script(s), ~79 LOC
-- **Language:** rust · **Maturity:** Production
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
+- **Last commit:** chore(manifest): normalize maturity.status to canonical vocabulary (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Production`
+- **Declared maturity:** `Stable`
 - **Next milestone:** Ecosystem integration
 - **Test evidence:** Unit tested (AAA pattern)
 - Declared next milestone: Ecosystem integration
