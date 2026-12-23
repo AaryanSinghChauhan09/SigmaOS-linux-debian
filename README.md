@@ -68,11 +68,11 @@ rather than hand-editing._
 
 ## Depends on
 
-- [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt) — declared dependency
-- [SigmaOS-dpkg](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg) — declared dependency
-- [SigmaOS-debconf](https://github.com/AaryanSinghChauhan09/SigmaOS-debconf) — declared dependency
-- [SigmaOS-debootstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-debootstrap) — declared dependency
-- [SigmaOS-mmdebstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-mmdebstrap) — declared dependency
-- [SigmaOS-lintian](https://github.com/AaryanSinghChauhan09/SigmaOS-lintian) — declared dependency
-- [SigmaOS-debian-compat](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-compat) — declared dependency
-- [SigmaOS-debian-distro-info](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-distro-info) — declared dependency
+- [SigmaOS-apt](https://github.com/AaryanSinghChauhan09/SigmaOS-apt) — SigmaOS package-management API for APT operations, package metadata, local package inspection, and classic plus deb822 source configuration parsing.
+- [SigmaOS-dpkg](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg) — `dpkg`-compatible Debian package manager core for SigmaOS — `.deb` ar
+- [SigmaOS-debconf](https://github.com/AaryanSinghChauhan09/SigmaOS-debconf) — debconf protocol: frontend/backend wire protocol, selections store, question database
+- [SigmaOS-debootstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-debootstrap) — Base system builder: Packages index resolution, .deb download/extract, apt sources
+- [SigmaOS-mmdebstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-mmdebstrap) — Builds a Debian-compatible root filesystem by acquiring and installing a selected base package set
+- [SigmaOS-lintian](https://github.com/AaryanSinghChauhan09/SigmaOS-lintian) — lintian-style Debian source package policy checker
+- [SigmaOS-debian-compat](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-compat) — Debian application compatibility layer for SigmaOS: LSB compliance, multiarch library path mapping, ldconfig shim generation, and runtime link compatibility checks.
+- [SigmaOS-debian-distro-info](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-distro-info) — debian-distro-info-compatible Debian release database query tool
