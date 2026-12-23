@@ -4,6 +4,7 @@ tier = 3
 stability = "stable"
 language = "rust"
 description = "Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
