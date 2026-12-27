@@ -75,3 +75,4 @@ rather than hand-editing._
 - [SigmaOS-mmdebstrap](https://github.com/AaryanSinghChauhan09/SigmaOS-mmdebstrap) — declared dependency
 - [SigmaOS-lintian](https://github.com/AaryanSinghChauhan09/SigmaOS-lintian) — declared dependency
 - [SigmaOS-debian-compat](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-compat) — declared dependency
+- [SigmaOS-debian-distro-info](https://github.com/AaryanSinghChauhan09/SigmaOS-debian-distro-info) — declared dependency
