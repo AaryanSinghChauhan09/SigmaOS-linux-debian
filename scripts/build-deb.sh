@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
- Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
+ SigmaOS component: Debian packaging, deb-control(5), dpkg compatibility, and APT release-pinning bridge for SigmaOS
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
