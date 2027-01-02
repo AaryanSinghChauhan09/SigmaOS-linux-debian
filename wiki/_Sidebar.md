@@ -1,6 +1,7 @@
 ## SigmaOS-linux-debian
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-linux-debian — Development Plan
 - [linux-debian_Wiki](linux-debian_Wiki.md) — SigmaOS-linux-debian Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-linux-debian — Regression Matrix
 - [SIGMAOS-LINUX-DEBIAN_Wiki](SIGMAOS-LINUX-DEBIAN_Wiki.md) — SigmaOS-SigmaOS-linux-debian Component Wiki
